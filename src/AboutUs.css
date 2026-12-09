@@ -1,0 +1,159 @@
+
+.about-page {
+  font-family: Arial, sans-serif;
+  color: #333;
+  background: #fff;
+}
+
+/* Header */
+
+.about-header {
+  background: #e8f5e9;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.about-header h1 {
+  color: #218838;
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.about-header p {
+  color: #666;
+}
+
+/* About Content */
+
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 65px 10%;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h2 {
+  color: #218838;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: #666;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.about-image {
+  flex: 1;
+  height: 230px;
+  background: #f0f8ed;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 110px;
+}
+
+/* Mission */
+
+.mission-section {
+  background: #f5faf3;
+  text-align: center;
+  padding: 55px 15%;
+}
+
+.mission-section h2 {
+  color: #218838;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.mission-section p {
+  color: #666;
+  line-height: 1.8;
+}
+
+/* Features */
+
+.features {
+  padding: 60px 8%;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 30px;
+  margin-bottom: 35px;
+}
+
+.feature-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  flex: 1;
+  min-width: 200px;
+  max-width: 280px;
+  padding: 30px 20px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+}
+
+.feature-card span {
+  font-size: 45px;
+}
+
+.feature-card h3 {
+  margin: 15px 0;
+  color: #218838;
+}
+
+.feature-card p {
+  color: #777;
+  line-height: 1.6;
+}
+
+/* Footer */
+
+.about-footer {
+  background: #183d25;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+.about-footer h3 {
+  margin-bottom: 10px;
+}
+
+.about-footer p {
+  margin: 8px;
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image {
+    width: 100%;
+  }
+}
