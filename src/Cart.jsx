@@ -13,6 +13,7 @@ function Cart() {
           <h3>{item.emoji} {item.name}</h3>
           <p>Price: ₹{item.price}</p>
           <p>Quantity: {item.quantity}</p>
+          <h3>Total: ₹{item.price * item.quantity}</h3>
         </div>
       ))}
     </div>

@@ -3,9 +3,11 @@ import React from "react";
 import "./Veg.css";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
+import { toast } from "react-toastify";
 
 function Veg() {
-    let dispatch = useDispatch()
+
+  const dispatch = useDispatch();
 
   const products = [
     { name: "Tomatoes", price: 30, unit: "1 kg", emoji: "🍅" },
@@ -17,6 +19,11 @@ function Veg() {
     { name: "Apples", price: 120, unit: "1 kg", emoji: "🍎" },
     { name: "Bananas", price: 50, unit: "1 dozen", emoji: "🍌" }
   ];
+
+  const handleAddToCart = (product) => {
+    dispatch(addToCart(product));
+    toast.success(`${product.name} added to cart!`);
+  };
 
   return (
     <div className="veg-page">
@@ -33,6 +40,7 @@ function Veg() {
         <div className="veg-container">
 
           {products.map((product, index) => (
+
             <div className="veg-card" key={index}>
 
               <div className="veg-image">
@@ -45,11 +53,12 @@ function Veg() {
 
               <h4>₹{product.price}</h4>
 
-                <button onClick={() => dispatch(addToCart(product))}>
-                    Add to Car 
-                </button>
+              <button onClick={() => handleAddToCart(product)}>
+                Add to Cart
+              </button>
 
             </div>
+
           ))}
 
         </div>
