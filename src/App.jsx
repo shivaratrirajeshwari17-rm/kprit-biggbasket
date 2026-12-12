@@ -1,10 +1,11 @@
+
 import { BrowserRouter, NavLink, Route, Routes, Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 import Home from "./Home";
-import Veg from "./veg";
+import Veg from "./Veg";
 import Nonveg from "./Nonveg";
 import AboutUs from "./AboutUs";
 import Cart from "./Cart";

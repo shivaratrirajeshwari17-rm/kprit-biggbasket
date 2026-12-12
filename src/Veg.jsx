@@ -6,18 +6,81 @@ import { addToCart } from "./CartSlice";
 import { toast } from "react-toastify";
 
 function Veg() {
-
   const dispatch = useDispatch();
 
   const products = [
-    { name: "Tomatoes", price: 30, unit: "1 kg", emoji: "🍅" },
-    { name: "Potatoes", price: 25, unit: "1 kg", emoji: "🥔" },
-    { name: "Carrots", price: 40, unit: "1 kg", emoji: "🥕" },
-    { name: "Broccoli", price: 60, unit: "1 piece", emoji: "🥦" },
-    { name: "Onions", price: 35, unit: "1 kg", emoji: "🧅" },
-    { name: "Capsicum", price: 45, unit: "1 kg", emoji: "🫑" },
-    { name: "Apples", price: 120, unit: "1 kg", emoji: "🍎" },
-    { name: "Bananas", price: 50, unit: "1 dozen", emoji: "🍌" }
+    {
+      id: 1,
+      name: "Tomatoes",
+      price: 30,
+      unit: "1 kg",
+      emoji: "🍅",
+      image:
+        "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500"
+    },
+    {
+      id: 2,
+      name: "Potatoes",
+      price: 25,
+      unit: "1 kg",
+      emoji: "🥔",
+      image:
+        "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500"
+    },
+    {
+      id: 3,
+      name: "Carrots",
+      price: 40,
+      unit: "1 kg",
+      emoji: "🥕",
+      image:
+        "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=500"
+    },
+    {
+      id: 4,
+      name: "Broccoli",
+      price: 60,
+      unit: "1 piece",
+      emoji: "🥦",
+      image:
+        "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=500"
+    },
+    {
+      id: 5,
+      name: "Onions",
+      price: 35,
+      unit: "1 kg",
+      emoji: "🧅",
+      image:
+        "https://images.unsplash.com/photo-1508747703725-719777637510?w=500"
+    },
+    {
+      id: 6,
+      name: "Capsicum",
+      price: 45,
+      unit: "1 kg",
+      emoji: "🫑",
+      image:
+        "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=500"
+    },
+    {
+      id: 7,
+      name: "Apples",
+      price: 120,
+      unit: "1 kg",
+      emoji: "🍎",
+      image:
+        "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500"
+    },
+    {
+      id: 8,
+      name: "Bananas",
+      price: 50,
+      unit: "1 dozen",
+      emoji: "🍌",
+      image:
+        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500"
+    }
   ];
 
   const handleAddToCart = (product) => {
@@ -39,12 +102,18 @@ function Veg() {
 
         <div className="veg-container">
 
-          {products.map((product, index) => (
+          {products.map((product) => (
 
-            <div className="veg-card" key={index}>
+            <div className="veg-card" key={product.id}>
 
               <div className="veg-image">
-                {product.emoji}
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  onError={(e) => {
+                    e.target.style.display = "none";
+                  }}
+                />
               </div>
 
               <h3>{product.name}</h3>
@@ -53,7 +122,9 @@ function Veg() {
 
               <h4>₹{product.price}</h4>
 
-              <button onClick={() => handleAddToCart(product)}>
+              <button
+                onClick={() => handleAddToCart(product)}
+              >
                 Add to Cart
               </button>
 

@@ -1,108 +1,292 @@
 
+/* ==============================
+   VEG PAGE - PREMIUM DESIGN
+================================ */
+
 .veg-page {
-  font-family: Arial, sans-serif;
-  background: #fafdf9;
   min-height: 100vh;
+  padding: 30px 5%;
+  background: #f7faf7;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #26352a;
+  box-sizing: border-box;
 }
 
+/* ==============================
+   HEADER SECTION
+================================ */
+
 .veg-header {
-  background: #e6f5e4;
+  position: relative;
   text-align: center;
-  padding: 55px 20px;
+  padding: 65px 20px;
+  margin-bottom: 45px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    #e0f4df,
+    #f1faec,
+    #d7efcf
+  );
+  border: 1px solid #dcebd9;
 }
 
 .veg-header h1 {
-  color: #218838;
-  font-size: 36px;
-  margin-bottom: 15px;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: #176b35;
+  margin-bottom: 14px;
+  letter-spacing: -1px;
 }
 
 .veg-header p {
-  color: #666;
-  font-size: 16px;
+  font-size: 17px;
+  color: #607565;
+  margin: 0;
+  letter-spacing: 0.3px;
 }
 
+/* ==============================
+   PRODUCTS SECTION
+================================ */
+
 .veg-products {
-  padding: 45px 8%;
+  max-width: 1400px;
+  margin: auto;
 }
 
 .veg-products h2 {
-  font-size: 28px;
-  margin-bottom: 30px;
-  color: #263b29;
+  font-size: 27px;
+  font-weight: 750;
+  color: #234b2c;
+  margin-bottom: 28px;
+  position: relative;
 }
+
+.veg-products h2::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  background: #39a852;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* ==============================
+   PRODUCT GRID
+================================ */
 
 .veg-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 25px;
 }
 
+/* ==============================
+   PRODUCT CARD
+================================ */
+
 .veg-card {
-  background: white;
-  border-radius: 12px;
-  padding: 22px;
-  text-align: center;
-  border: 1px solid #eaeaea;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  transition: 0.3s;
+  background: #ffffff;
+  padding: 13px;
+  border-radius: 18px;
+  text-align: left;
+  border: 1px solid #edf1ed;
+  box-shadow: 0 5px 18px rgba(34, 75, 43, 0.06);
+  transition: all 0.3s ease;
+  overflow: hidden;
 }
 
 .veg-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(34, 75, 43, 0.13);
+  border-color: #c6e7ca;
 }
+
+/* ==============================
+   PRODUCT IMAGE
+================================ */
 
 .veg-image {
-  height: 130px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 75px;
-  background: #f0f8ed;
-  border-radius: 10px;
-  margin-bottom: 18px;
+  width: 100%;
+  height: 205px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #e9f3e7;
+  position: relative;
 }
+
+.veg-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.veg-card:hover .veg-image img {
+  transform: scale(1.08);
+}
+
+/* ==============================
+   PRODUCT NAME
+================================ */
 
 .veg-card h3 {
-  margin-bottom: 8px;
-  color: #333;
+  font-size: 19px;
+  font-weight: 700;
+  color: #263b2a;
+  margin: 17px 5px 7px;
 }
+
+/* ==============================
+   PRODUCT UNIT
+================================ */
 
 .veg-card p {
-  color: #888;
-  margin-bottom: 12px;
+  font-size: 14px;
+  color: #89948b;
+  margin: 0 5px 12px;
 }
 
+/* ==============================
+   PRODUCT PRICE
+================================ */
+
 .veg-card h4 {
-  color: #218838;
-  font-size: 20px;
-  margin-bottom: 15px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #218c43;
+  margin: 10px 5px 16px;
 }
+
+/* ==============================
+   ADD TO CART BUTTON
+================================ */
 
 .veg-card button {
   width: 100%;
-  padding: 11px;
-  background: #218838;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 14px;
+  padding: 13px 15px;
+  border: 1px solid #299b4b;
+  border-radius: 10px;
+  background: #299b4b;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .veg-card button:hover {
-  background: #176b2c;
+  background: #187a36;
+  border-color: #187a36;
+  box-shadow: 0 5px 12px rgba(41, 155, 75, 0.2);
 }
 
-@media (max-width: 900px) {
+.veg-card button:active {
+  transform: scale(0.97);
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
   .veg-container {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .veg-image {
+    height: 180px;
   }
 }
 
-@media (max-width: 500px) {
+/* ==============================
+   SMALL TABLET
+================================ */
+
+@media (max-width: 750px) {
+  .veg-page {
+    padding: 22px 4%;
+  }
+
   .veg-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .veg-header {
+    padding: 45px 15px;
+  }
+
+  .veg-image {
+    height: 170px;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 480px) {
+  .veg-page {
+    padding: 15px 12px;
+  }
+
+  .veg-header {
+    padding: 35px 12px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+  }
+
+  .veg-header h1 {
+    font-size: 25px;
+  }
+
+  .veg-header p {
+    font-size: 14px;
+  }
+
+  .veg-products h2 {
+    font-size: 22px;
+  }
+
+  .veg-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .veg-card {
+    padding: 9px;
+    border-radius: 13px;
+  }
+
+  .veg-image {
+    height: 125px;
+    border-radius: 9px;
+  }
+
+  .veg-card h3 {
+    font-size: 15px;
+    margin: 12px 3px 6px;
+  }
+
+  .veg-card p {
+    font-size: 12px;
+    margin: 0 3px 8px;
+  }
+
+  .veg-card h4 {
+    font-size: 19px;
+    margin: 8px 3px 12px;
+  }
+
+  .veg-card button {
+    padding: 10px 5px;
+    font-size: 13px;
+    border-radius: 8px;
   }
 }
