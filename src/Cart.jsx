@@ -1,63 +1,60 @@
 
 import React from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { increment, decrement } from "./CartSlice";
 import "./Cart.css";
 
 function Cart() {
 
-  const cartItems = useSelector(state => state.cart);
+    const cartItems = useSelector((state) => state.cart);
+    const dispatch = useDispatch();
 
-  return (
-    <div className="cart-page">
+    return (
+        <div className="cart-page">
 
-      <div className="cart-header">
-        <h1>My Cart 🛒</h1>
-        <p>Your selected fresh products</p>
-      </div>
+            <h1>My Cart 🛒</h1>
 
-      <section className="cart-products">
+            {cartItems.map((item) => (
 
-        {cartItems.length === 0 ? (
+                <div className="cart-item" key={item.id}>
 
-          <div className="empty-cart">
-            <h2>🛒 Your Cart is Empty!</h2>
-            <p>Add your favourite products to your cart.</p>
-          </div>
+                    <h3>{item.emoji} {item.name}</h3>
 
-        ) : (
+                    <p>Price: ₹{item.price}</p>
 
-          <div className="cart-container">
+                    <button
+                        onClick={() => dispatch(decrement(item.id))}
+                    >
+                        -
+                    </button>
 
-            {cartItems.map((item, index) => (
+                    <span> {item.quantity} </span>
 
-              <div className="cart-card" key={index}>
+                    <button
+                        onClick={() => dispatch(increment(item.id))}
+                    >
+                        +
+                    </button>
 
-                <div className="cart-image">
-                  {item.emoji}
+                    <p>
+                        Total: ₹{item.price * item.quantity}
+                    </p>
+
                 </div>
-
-                <h3>{item.name}</h3>
-
-                <p>{item.unit}</p>
-
-                <h4>₹{item.price}</h4>
-
-                <p className="cart-quantity">
-                  Quantity: {item.quantity}
-                </p>
-
-              </div>
 
             ))}
 
-          </div>
+            <h2>
+                Grand Total: ₹
+                {cartItems.reduce(
+                    (total, item) =>
+                        total + item.price * item.quantity,
+                    0
+                )}
+            </h2>
 
-        )}
-
-      </section>
-
-    </div>
-  );
+        </div>
+    );
 }
 
 export default Cart;
