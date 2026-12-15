@@ -14,6 +14,10 @@ import "./App.css";
 
 function App() {
   const cartItems = useSelector((state) => state.cart);
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
   return (
     <BrowserRouter>
@@ -34,7 +38,7 @@ function App() {
           <NavLink to="/nonveg">Non Veg</NavLink>
           <NavLink to="/aboutus">About Us</NavLink>
           <NavLink to="/cart">
-            Cart ({cartItems.length})
+                Cart ({cartCount})
           </NavLink>
         </div>
       </nav>

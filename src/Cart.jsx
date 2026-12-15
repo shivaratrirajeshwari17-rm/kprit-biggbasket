@@ -10,50 +10,65 @@ function Cart() {
     const dispatch = useDispatch();
 
     return (
-        <div className="cart-page">
+        <main className="cart-page">
+            <header className="cart-header">
+                <h1>My Cart 🛒</h1>
+                <p>Your selected fresh products</p>
+            </header>
 
-            <h1>My Cart 🛒</h1>
+            {cartItems.length === 0 ? (
+                <section className="empty-cart">
+                    <h2>Your cart is empty</h2>
+                    <p>Add your favourite products to your cart.</p>
+                </section>
+            ) : (
+                <>
+                    <section className="cart-products" aria-label="Cart items">
+                        <div className="cart-container">
+                            {cartItems.map((item) => (
+                                <article className="cart-item" key={item.id}>
+                                    <div className="cart-item-details">
+                                        <h2>{item.emoji} {item.name}</h2>
+                                        <p>₹{item.price} per {item.unit}</p>
+                                    </div>
 
-            {cartItems.map((item) => (
+                                    <div className="cart-item-actions">
+                                        <div className="cart-quantity-controls">
+                                            <button
+                                                type="button"
+                                                aria-label={`Decrease ${item.name} quantity`}
+                                                onClick={() => dispatch(decrement(item.id))}
+                                            >
+                                                -
+                                            </button>
+                                            <span>{item.quantity}</span>
+                                            <button
+                                                type="button"
+                                                aria-label={`Increase ${item.name} quantity`}
+                                                onClick={() => dispatch(increment(item.id))}
+                                            >
+                                                +
+                                            </button>
+                                        </div>
+                                        <p className="cart-item-total">
+                                            ₹{item.price * item.quantity}
+                                        </p>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
 
-                <div className="cart-item" key={item.id}>
-
-                    <h3>{item.emoji} {item.name}</h3>
-
-                    <p>Price: ₹{item.price}</p>
-
-                    <button
-                        onClick={() => dispatch(decrement(item.id))}
-                    >
-                        -
-                    </button>
-
-                    <span> {item.quantity} </span>
-
-                    <button
-                        onClick={() => dispatch(increment(item.id))}
-                    >
-                        +
-                    </button>
-
-                    <p>
-                        Total: ₹{item.price * item.quantity}
-                    </p>
-
-                </div>
-
-            ))}
-
-            <h2>
-                Grand Total: ₹
-                {cartItems.reduce(
-                    (total, item) =>
-                        total + item.price * item.quantity,
-                    0
-                )}
-            </h2>
-
-        </div>
+                    <h2 className="cart-grand-total">
+                        Grand Total: ₹
+                        {cartItems.reduce(
+                            (total, item) => total + item.price * item.quantity,
+                            0
+                        )}
+                    </h2>
+                </>
+            )}
+        </main>
     );
 }
 

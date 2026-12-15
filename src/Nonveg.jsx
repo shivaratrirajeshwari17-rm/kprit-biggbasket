@@ -88,6 +88,8 @@ function Nonveg() {
                                     <div className="quantity-controls">
 
                                         <button
+                                            type="button"
+                                            aria-label={`Decrease ${product.name} quantity`}
                                             onClick={() => dispatch(decrement(product.id))}
                                         >
                                             -
@@ -96,6 +98,8 @@ function Nonveg() {
                                         <span>{quantity}</span>
 
                                         <button
+                                            type="button"
+                                            aria-label={`Increase ${product.name} quantity`}
                                             onClick={() => dispatch(increment(product.id))}
                                         >
                                             +
