@@ -1,6 +1,15 @@
 
 import { BrowserRouter, NavLink, Route, Routes, Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+
+import {
+  FaHome,
+  FaLeaf,
+  FaDrumstickBite,
+  FaInfoCircle,
+  FaShoppingCart
+} from "react-icons/fa";
+
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -14,6 +23,7 @@ import "./App.css";
 
 function App() {
   const cartItems = useSelector((state) => state.cart);
+
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -33,13 +43,27 @@ function App() {
         </h2>
 
         <div className="nav-links">
-          <NavLink to="/home">Home</NavLink>
-          <NavLink to="/veg">Veg</NavLink>
-          <NavLink to="/nonveg">Non Veg</NavLink>
-          <NavLink to="/aboutus">About Us</NavLink>
-          <NavLink to="/cart">
-                Cart ({cartCount})
+
+          <NavLink to="/home">
+            <FaHome /> Home
           </NavLink>
+
+          <NavLink to="/veg">
+            <FaLeaf /> Veg
+          </NavLink>
+
+          <NavLink to="/nonveg">
+            <FaDrumstickBite /> Non Veg
+          </NavLink>
+
+          <NavLink to="/aboutus">
+            <FaInfoCircle /> About Us
+          </NavLink>
+
+          <NavLink to="/cart">
+            <FaShoppingCart /> Cart ({cartCount})
+          </NavLink>
+
         </div>
       </nav>
 
@@ -52,6 +76,7 @@ function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="*" element={<h2>404 - Page Not Found</h2>} />
       </Routes>
+
     </BrowserRouter>
   );
 }
