@@ -1,6 +1,7 @@
 
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
+import QRCode from "react-qr-code";
 import { increment, decrement } from "./CartSlice";
 import "./Cart.css";
 
@@ -8,6 +9,10 @@ function Cart() {
 
     const cartItems = useSelector((state) => state.cart);
     const dispatch = useDispatch();
+    const finalAmount = cartItems.reduce(
+        (total, item) => total + item.price * item.quantity,
+        0
+    );
 
     return (
         <main className="cart-page">
@@ -61,11 +66,19 @@ function Cart() {
 
                     <h2 className="cart-grand-total">
                         Grand Total: ₹
-                        {cartItems.reduce(
-                            (total, item) => total + item.price * item.quantity,
-                            0
-                        )}
+                        {finalAmount.toFixed(2)}
                     </h2>
+
+                    <section className="upi-payment">
+                        <h3>Scan UPI QR to Pay ₹{finalAmount.toFixed(2)}</h3>
+                        <div className="upi-qr-code">
+                            <QRCode
+                                value={`upi://pay?pa=9618117977@ybl&pn=BiggBasketStore&am=${finalAmount.toFixed(2)}&cu=INR`}
+                                size={180}
+                            />
+                        </div>
+                        <p>UPI ID: merchant@upi</p>
+                    </section>
                 </>
             )}
         </main>
