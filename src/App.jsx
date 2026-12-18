@@ -6,6 +6,7 @@ import {
   FaHome,
   FaLeaf,
   FaDrumstickBite,
+  FaBirthdayCake,
   FaInfoCircle,
   FaShoppingCart
 } from "react-icons/fa";
@@ -16,6 +17,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Home from "./Home";
 import Veg from "./Veg";
 import Nonveg from "./Nonveg";
+import Deserts from "./deserts";
 import AboutUs from "./AboutUs";
 import Cart from "./Cart";
 
@@ -56,6 +58,10 @@ function App() {
             <FaDrumstickBite /> Non Veg
           </NavLink>
 
+          <NavLink to="/deserts">
+            <FaBirthdayCake /> Desserts
+          </NavLink>
+
           <NavLink to="/aboutus">
             <FaInfoCircle /> About Us
           </NavLink>
@@ -72,6 +78,7 @@ function App() {
         <Route path="/home" element={<Home />} />
         <Route path="/veg" element={<Veg />} />
         <Route path="/nonveg" element={<Nonveg />} />
+        <Route path="/deserts" element={<Deserts />} />
         <Route path="/aboutus" element={<AboutUs />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="*" element={<h2>404 - Page Not Found</h2>} />

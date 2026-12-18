@@ -145,6 +145,31 @@ function Home() {
 
           </Link>
 
+          {/* Desserts Category */}
+          <Link to="/deserts" className="category-card">
+
+            <div className="category-image">
+              <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+                alt="Chocolate cake and desserts"
+              />
+            </div>
+
+            <div className="category-content">
+              <span className="category-label">SWEET & DELICIOUS</span>
+              <h3>Desserts</h3>
+
+              <p>
+                Treat yourself to cakes, brownies and other sweet favourites.
+              </p>
+
+              <span className="category-explore">
+                Explore Collection →
+              </span>
+            </div>
+
+          </Link>
+
         </div>
       </section>
 
@@ -226,6 +251,7 @@ function Home() {
           <Link to="/home">Home</Link>
           <Link to="/veg">Vegetables</Link>
           <Link to="/nonveg">Non Veg</Link>
+          <Link to="/deserts">Desserts</Link>
           <Link to="/aboutus">About Us</Link>
         </div>
 
