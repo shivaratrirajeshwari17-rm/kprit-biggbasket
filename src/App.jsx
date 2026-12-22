@@ -18,6 +18,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Home from "./Home";
 import Veg from "./Veg";
 import Nonveg from "./Nonveg";
+import IceCream from "./IceCream";
 import Deserts from "./deserts";
 import AboutUs from "./AboutUs";
 import Cart from "./Cart";
@@ -71,6 +72,10 @@ function App() {
               <FaDrumstickBite /> Non Veg
             </NavLink>
 
+            <NavLink to="/icecream">
+              🍦 Ice Cream
+            </NavLink>
+
             <NavLink to="/register">
               <FaUserPlus /> Register
             </NavLink>
@@ -106,6 +111,7 @@ function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/veg" element={<Veg />} />
           <Route path="/nonveg" element={<Nonveg />} />
+          <Route path="/icecream" element={<IceCream />} />
           <Route path="/deserts" element={<Deserts />} />
           <Route path="/aboutus" element={<AboutUs />} />
           <Route path="/register" element={<Register />} />
