@@ -1,5 +1,5 @@
 
-import { BrowserRouter, NavLink, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, NavLink, Route, Routes, Navigate, Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 import {
@@ -8,7 +8,8 @@ import {
   FaDrumstickBite,
   FaBirthdayCake,
   FaInfoCircle,
-  FaShoppingCart
+  FaShoppingCart,
+  FaUserPlus
 } from "react-icons/fa";
 
 import { ToastContainer } from "react-toastify";
@@ -20,11 +21,22 @@ import Nonveg from "./Nonveg";
 import Deserts from "./deserts";
 import AboutUs from "./AboutUs";
 import Cart from "./Cart";
+import Register from "./Register";
+import Login from "./Login";
 
 import "./App.css";
 
 function App() {
   const cartItems = useSelector((state) => state.cart);
+  let user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+  let logoutLogics = () => {
+    // Remove logged in user
+    localStorage.removeItem("loggedInUser");
+
+    // Refresh page
+    window.location.reload();
+  };
 
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
@@ -32,59 +44,78 @@ function App() {
   );
 
   return (
-    <BrowserRouter>
-      <ToastContainer
-        position="top-right"
-        autoClose={2000}
-        theme="colored"
-      />
+    <>
+      <BrowserRouter>
+        <ToastContainer
+          position="top-right"
+          autoClose={2000}
+          theme="colored"
+        />
 
-      <nav className="navbar">
-        <h2 className="logo">
-          bigg<span>basket</span>
-        </h2>
+        <nav className="navbar">
+          <h2 className="logo">
+            bigg<span>basket</span>
+          </h2>
 
-        <div className="nav-links">
+          <div className="nav-links">
 
-          <NavLink to="/home">
-            <FaHome /> Home
-          </NavLink>
+            <NavLink to="/home">
+              <FaHome /> Home
+            </NavLink>
 
-          <NavLink to="/veg">
-            <FaLeaf /> Veg
-          </NavLink>
+            <NavLink to="/veg">
+              <FaLeaf /> Veg
+            </NavLink>
 
-          <NavLink to="/nonveg">
-            <FaDrumstickBite /> Non Veg
-          </NavLink>
+            <NavLink to="/nonveg">
+              <FaDrumstickBite /> Non Veg
+            </NavLink>
 
-          <NavLink to="/deserts">
-            <FaBirthdayCake /> Desserts
-          </NavLink>
+            <NavLink to="/register">
+              <FaUserPlus /> Register
+            </NavLink>
 
-          <NavLink to="/aboutus">
-            <FaInfoCircle /> About Us
-          </NavLink>
+            <NavLink to="/deserts">
+              <FaBirthdayCake /> Desserts
+            </NavLink>
 
-          <NavLink to="/cart">
-            <FaShoppingCart /> Cart ({cartCount})
-          </NavLink>
+            <NavLink to="/aboutus">
+              <FaInfoCircle /> About Us
+            </NavLink>
 
-        </div>
-      </nav>
+            <NavLink to="/cart">
+              <FaShoppingCart /> Cart ({cartCount})
+            </NavLink>
 
-      <Routes>
-        <Route path="/" element={<Navigate to="/home" replace />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/veg" element={<Veg />} />
-        <Route path="/nonveg" element={<Nonveg />} />
-        <Route path="/deserts" element={<Deserts />} />
-        <Route path="/aboutus" element={<AboutUs />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="*" element={<h2>404 - Page Not Found</h2>} />
-      </Routes>
+            {user ? (
+              <>
+                <span>Welcome {user.email}</span>
+                <button onClick={logoutLogics}>Logout</button>
+              </>
+            ) : (
+              <Link to="/login" className="nav-link">
+                <span>Login</span>
+              </Link>
+            )}
 
-    </BrowserRouter>
+          </div>
+        </nav>
+
+        <Routes>
+          <Route path="/" element={<Navigate to="/home" replace />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/veg" element={<Veg />} />
+          <Route path="/nonveg" element={<Nonveg />} />
+          <Route path="/deserts" element={<Deserts />} />
+          <Route path="/aboutus" element={<AboutUs />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="*" element={<h2>404 - Page Not Found</h2>} />
+        </Routes>
+
+      </BrowserRouter>
+    </>
   );
 }
 
