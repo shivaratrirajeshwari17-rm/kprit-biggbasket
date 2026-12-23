@@ -2,6 +2,7 @@
 import React from "react";
 import "./AboutUs.css";
 
+// Store information page, divided into introduction, mission, and feature sections.
 function AboutUs() {
   return (
     <div className="about-page">

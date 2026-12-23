@@ -7,8 +7,10 @@ import { toast } from "react-toastify";
 function IceCream() {
 
     const dispatch = useDispatch();
+    // Shared Redux state keeps quantities consistent across category pages.
     const cartItems = useSelector((state) => state.cart);
 
+    // Ice cream catalog rendered by the product-card list below.
     const products = [
         {
             id: 101,
@@ -77,6 +79,7 @@ function IceCream() {
     ];
 
     const handleAddToCart = (product) => {
+        // Add one unit and show a confirmation toast.
         dispatch(addToCart(product));
         toast.success(product.name + " added to cart!");
     };

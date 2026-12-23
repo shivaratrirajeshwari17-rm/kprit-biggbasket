@@ -1,11 +1,13 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 
+// Store cart lines and expose actions for adding, changing, and removing items.
 const cartSlice = createSlice({
     name: "cart",
     initialState: [],
     reducers: {
         addToCart: (state, action) => {
+            // Increase an existing line instead of creating a duplicate product.
             const item = state.find(
                 (product) => product.id === action.payload.id
             );
@@ -36,6 +38,7 @@ const cartSlice = createSlice({
                 return;
             }
 
+            // Remove the line when its quantity reaches zero.
             if (state[itemIndex].quantity <= 1) {
                 state.splice(itemIndex, 1);
             } else {

@@ -1,3 +1,4 @@
+/* Ice cream page layout, product cards, and quantity controls. */
 .icecream-page {
     min-height: 100vh;
     padding: 20px;
@@ -136,6 +137,7 @@
     font-weight: bold;
 }
 
+/* Reduce card and header dimensions on smaller screens. */
 @media (max-width: 600px) {
     .icecream-header {
         padding: 34px 16px;

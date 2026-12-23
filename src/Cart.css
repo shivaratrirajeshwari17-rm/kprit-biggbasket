@@ -1,3 +1,4 @@
+/* Cart page layout, item controls, and order total. */
 .cart-page {
     min-height: calc(100vh - 80px);
     padding: 48px 7% 72px;
@@ -97,6 +98,7 @@
     text-align: right;
 }
 
+/* Payment panel displays a QR code for the calculated cart total. */
 .upi-payment {
     max-width: 860px;
     margin: 20px auto 0;
@@ -148,6 +150,7 @@
     color: #78867b;
 }
 
+/* Stack cart details vertically on narrow screens. */
 @media (max-width: 600px) {
     .cart-page {
         padding: 36px 16px 56px;

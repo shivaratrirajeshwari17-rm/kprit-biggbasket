@@ -27,8 +27,10 @@ import Login from "./Login";
 
 import "./App.css";
 
+// Shared application shell: navigation, session controls, and page routes.
 function App() {
   const cartItems = useSelector((state) => state.cart);
+  // The saved session controls the welcome name and logout button.
   let user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
 
   let logoutLogics = () => {
@@ -39,6 +41,7 @@ function App() {
     window.location.reload();
   };
 
+  // Show total units in the cart, not just the number of distinct products.
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -94,7 +97,7 @@ function App() {
 
             {user ? (
               <>
-                <span>Welcome {user.email}</span>
+                <span>Welcome {user.name}</span>
                 <button onClick={logoutLogics}>Logout</button>
               </>
             ) : (

@@ -8,8 +8,10 @@ import { toast } from "react-toastify";
 function Nonveg() {
 
     const dispatch = useDispatch();
+    // The cart is shared with the other product categories.
     const cartItems = useSelector((state) => state.cart);
 
+    // Product details drive the cards displayed on this category page.
     const products = [
         {
             id: "nonveg-1",
@@ -46,6 +48,7 @@ function Nonveg() {
     ];
 
     const handleAddToCart = (product) => {
+        // Add the selected item to Redux and confirm the update.
         dispatch(addToCart(product));
         toast.success(product.name + " added to cart!");
     };

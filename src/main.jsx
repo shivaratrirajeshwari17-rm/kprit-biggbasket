@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { Provider } from "react-redux";
 import store from "./store.js";
 
+// Mount the app with Redux state available to the full component tree.
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>

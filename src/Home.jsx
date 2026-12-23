@@ -3,6 +3,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
 
+// Landing page with links to the shop categories and store information.
 function Home() {
   return (
     <div className="home">

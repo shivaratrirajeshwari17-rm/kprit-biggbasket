@@ -1,3 +1,4 @@
+/* Global text rendering defaults applied before component styles. */
 :root {
   font-synthesis: none;
   text-rendering: optimizeLegibility;

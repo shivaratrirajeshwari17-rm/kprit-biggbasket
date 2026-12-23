@@ -6,8 +6,10 @@ import "./deserts.css";
 
 function Deserts() {
     const dispatch = useDispatch();
+    // Use shared cart state to render the correct quantity controls.
     const cartItems = useSelector((state) => state.cart);
 
+    // Dessert descriptions and prices used to build the product cards.
     const products = [
         {
             id: "dessert-1",
@@ -56,11 +58,13 @@ function Deserts() {
     ];
 
     const handleAddToCart = (product) => {
+        // Cart changes are handled by Redux; the toast confirms the action.
         dispatch(addToCart(product));
         toast.success(`${product.name} added to cart!`);
     };
 
     const handleRemoveFromCart = (product) => {
+        // Remove the selected dessert from the shared cart.
         dispatch(removeFromCart(product.id));
         toast.info(`${product.name} removed from cart.`);
     };

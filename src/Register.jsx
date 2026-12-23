@@ -1,17 +1,17 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 
+// Collect a new user profile and persist it in this browser's local storage.
 function Register() {
   const { register, handleSubmit, reset } = useForm();
 
   let registerLogics = (userdata) => {
-    
+    // Keep existing accounts and append the new registration.
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
-    
     users.push(userdata);
 
-    
+    // Login reads this same key to validate the submitted email and password.
     localStorage.setItem("users", JSON.stringify(users));
     alert("Registration successful!");
     reset();

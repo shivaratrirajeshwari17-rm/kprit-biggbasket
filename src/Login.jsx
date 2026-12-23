@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
+// Match the submitted credentials against accounts saved during registration.
 function Login() {
   let { register, handleSubmit, reset } = useForm();
 
@@ -9,21 +10,27 @@ function Login() {
 
   let loginLogics = (loginData) => {
     const registeredUsers = JSON.parse(localStorage.getItem("users")) || [];
+    // Treat email casing and accidental surrounding spaces consistently.
+    const enteredEmail = loginData.email.trim().toLowerCase();
 
     // Check the login data present in registered users or not
-    const validUser = registeredUsers.find(
+    const matchingUser = registeredUsers.find(
       (user) =>
-        user.email === loginData.email && user.password === loginData.password,
+        typeof user.email === "string" &&
+        user.email.trim().toLowerCase() === enteredEmail,
     );
 
-    if (validUser) {
-      localStorage.setItem("loggedInUser", JSON.stringify(validUser));
+    if (matchingUser && matchingUser.password === loginData.password) {
+      // Save the active session so the app can show the user's name after reload.
+      localStorage.setItem("loggedInUser", JSON.stringify(matchingUser));
       navigate("/veg");
 
       // Refresh page
       window.location.reload();
+    } else if (matchingUser) {
+      alert("Incorrect password. Please try again.");
     } else {
-      alert("login Faillllll Please wake up check code");
+      alert("No registered account found for this email. Please register first.");
     }
   };
   return (

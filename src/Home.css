@@ -1,4 +1,5 @@
  
+/* Landing page shell and hero content. */
 .home {
   color: #26352a;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -131,6 +132,7 @@
   font-size: 13px;
 }
 
+/* Introductory copy and category cards. */
 .welcome-section {
   max-width: 780px;
   margin: 0 auto;
@@ -238,6 +240,7 @@
   font-weight: 750;
 }
 
+/* Benefits, closing call-to-action, and footer. */
 .home-benefits {
   padding: 66px 8% 76px;
   background: #f1f7ef;
@@ -360,6 +363,7 @@
   font-size: 12px;
 }
 
+/* Stack and resize sections for tablet and mobile screens. */
 @media (max-width: 900px) {
   .hero {
     gap: 32px;

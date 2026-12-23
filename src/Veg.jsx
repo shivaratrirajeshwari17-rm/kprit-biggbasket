@@ -8,8 +8,10 @@ import { toast } from "react-toastify";
 function Veg() {
 
     const dispatch = useDispatch();
+    // Read shared cart state so each product card can show its current quantity.
     const cartItems = useSelector((state) => state.cart);
 
+    // Catalog data used to render the vegetable and fruit cards.
     const products = [
         {
             id: 1,
@@ -78,6 +80,7 @@ function Veg() {
     ];
 
     const handleAddToCart = (product) => {
+        // Redux updates the cart; the toast confirms the action to the shopper.
         dispatch(addToCart(product));
         toast.success(product.name + " added to cart!");
     };

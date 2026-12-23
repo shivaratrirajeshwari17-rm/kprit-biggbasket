@@ -7,8 +7,10 @@ import "./Cart.css";
 
 function Cart() {
 
+    // Cart contents are shared Redux state and can be changed from this page.
     const cartItems = useSelector((state) => state.cart);
     const dispatch = useDispatch();
+    // Calculate the payable total from each item's price and selected quantity.
     const finalAmount = cartItems.reduce(
         (total, item) => total + item.price * item.quantity,
         0
@@ -21,6 +23,7 @@ function Cart() {
                 <p>Your selected fresh products</p>
             </header>
 
+            {/* Show an empty-state message until the shopper adds a product. */}
             {cartItems.length === 0 ? (
                 <section className="empty-cart">
                     <h2>Your cart is empty</h2>
@@ -69,6 +72,7 @@ function Cart() {
                         {finalAmount.toFixed(2)}
                     </h2>
 
+                    {/* Encode the current total and currency in the payment QR. */}
                     <section className="upi-payment">
                         <h3>Scan UPI QR to Pay ₹{finalAmount.toFixed(2)}</h3>
                         <div className="upi-qr-code">
