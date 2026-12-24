@@ -1,16 +1,89 @@
-# React + Vite
+# BigBasket – Online Grocery Shopping App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+BigBasket is a grocery shopping web application built with React. Browse products by category, manage a shopping cart, and complete an order with QR-code payment.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Home page and responsive interface
+- Vegetable, non-vegetarian, and ice cream product categories
+- Shopping cart with add, remove, and quantity controls
+- User registration and login
+- QR code generated from the cart total
+- Order confirmation emails using EmailJS
+- About Us page
 
-## React Compiler
+## Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, JavaScript, HTML, CSS
+- **Routing:** React Router DOM
+- **State management:** Redux Toolkit and React Redux
+- **Libraries:** React Icons, React Toastify, React QR Code, React Hook Form, EmailJS
+- **Build tool:** Vite
+- **Deployment:** Vercel
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Prerequisites
+
+- Node.js and npm
+- Git
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/shivaratrirajeshwari17-rm/kprit-biggbasket.git
+   ```
+
+2. Move into the application directory:
+
+   ```bash
+   cd kprit-biggbasket/biggbasket-app
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. To create a production build:
+
+   ```bash
+   npm run build
+   ```
+
+## EmailJS Configuration
+
+To enable order confirmation emails:
+
+1. Create an EmailJS account and configure an email service and template.
+2. Configure the EmailJS Service ID, Template ID, and Public Key as required by the application.
+3. Do not commit credentials or private secrets to the repository. Values used in a browser application are visible to users, so configure EmailJS restrictions and never expose private keys or server-side secrets in frontend code.
+
+## Deployment
+
+The application is deployed with Vercel and connected to GitHub for automatic deployments.
+
+## Project Objective
+
+This educational project aims to provide a convenient platform for customers to browse grocery products, manage a cart, and place orders.
+
+## Developer
+
+**S. Rajeshwari**
+
+B.Tech – Artificial Intelligence and Machine Learning
+
+Kommuri Pratap Reddy Institute of Technology (KPRIT), Hyderabad
+
+## License
+
+This project was developed for educational purposes.
