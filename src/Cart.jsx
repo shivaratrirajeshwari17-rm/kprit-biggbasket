@@ -1,91 +1,265 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import QRCode from "react-qr-code";
 import { increment, decrement } from "./CartSlice";
+import emailjs from "@emailjs/browser";
 import "./Cart.css";
 
 function Cart() {
 
-    // Cart contents are shared Redux state and can be changed from this page.
     const cartItems = useSelector((state) => state.cart);
     const dispatch = useDispatch();
-    // Calculate the payable total from each item's price and selected quantity.
-    const finalAmount = cartItems.reduce(
+
+    // Calculate product total
+    const productTotal = cartItems.reduce(
         (total, item) => total + item.price * item.quantity,
         0
     );
 
+    // Billing charges
+    const shipping = 50;
+    const tax = 100;
+
+    const finalAmount = productTotal + shipping + tax;
+
+    const [customerEmail, setCustomerEmail] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    // Checkout function
+    const handleCheckout = () => {
+
+        if (!customerEmail.trim()) {
+            alert("Please enter your email");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail.trim())) {
+            alert("Please enter a valid email address");
+            return;
+        }
+
+        if (cartItems.length === 0) {
+            alert("Your cart is empty");
+            return;
+        }
+
+        if (loading) return;
+
+        setLoading(true);
+
+        // EmailJS template parameters
+        const templateParams = {
+
+            order_id: "ORDER123",
+
+            name: "Customer",
+
+            email: customerEmail.trim(),
+
+            to_email: customerEmail.trim(),
+
+            orders: cartItems.map((item) => ({
+                name: item.name,
+                price: (item.price * item.quantity).toFixed(2),
+                units: item.quantity,
+            })),
+
+            cost: {
+                subtotal: productTotal.toFixed(2),
+                shipping: shipping.toFixed(2),
+                tax: tax.toFixed(2),
+                total: finalAmount.toFixed(2),
+            },
+        };
+
+        // Send confirmation email
+        emailjs.send(
+            "service_eztmmky",
+            "template_w7okm0s",
+            templateParams,
+            "0IeYlW7kh0Rtf0Z60"
+        )
+        .then((response) => {
+
+            console.log("Email sent:", response.status);
+
+            alert("Order confirmation email sent successfully!");
+
+        })
+        .catch((error) => {
+
+            console.error("Email error:", error);
+
+            alert("Email sending failed! Please try again.");
+
+        })
+        .finally(() => {
+
+            setLoading(false);
+
+        });
+    };
+
     return (
+
         <main className="cart-page">
+
             <header className="cart-header">
                 <h1>My Cart 🛒</h1>
                 <p>Your selected fresh products</p>
             </header>
 
-            {/* Show an empty-state message until the shopper adds a product. */}
             {cartItems.length === 0 ? (
+
                 <section className="empty-cart">
                     <h2>Your cart is empty</h2>
                     <p>Add your favourite products to your cart.</p>
                 </section>
+
             ) : (
+
                 <>
+
+                    {/* Cart products */}
+
                     <section className="cart-products" aria-label="Cart items">
+
                         <div className="cart-container">
+
                             {cartItems.map((item) => (
+
                                 <article className="cart-item" key={item.id}>
+
                                     <div className="cart-item-details">
-                                        <h2>{item.emoji} {item.name}</h2>
-                                        <p>₹{item.price} per {item.unit}</p>
+
+                                        <h2>
+                                            {item.emoji} {item.name}
+                                        </h2>
+
+                                        <p>
+                                            ₹{item.price} per {item.unit}
+                                        </p>
+
                                     </div>
 
                                     <div className="cart-item-actions">
+
                                         <div className="cart-quantity-controls">
+
                                             <button
                                                 type="button"
-                                                aria-label={`Decrease ${item.name} quantity`}
                                                 onClick={() => dispatch(decrement(item.id))}
                                             >
                                                 -
                                             </button>
+
                                             <span>{item.quantity}</span>
+
                                             <button
                                                 type="button"
-                                                aria-label={`Increase ${item.name} quantity`}
                                                 onClick={() => dispatch(increment(item.id))}
                                             >
                                                 +
                                             </button>
+
                                         </div>
+
                                         <p className="cart-item-total">
-                                            ₹{item.price * item.quantity}
+                                            ₹{(item.price * item.quantity).toFixed(2)}
                                         </p>
+
                                     </div>
+
                                 </article>
+
                             ))}
+
                         </div>
+
                     </section>
 
-                    <h2 className="cart-grand-total">
-                        Grand Total: ₹
-                        {finalAmount.toFixed(2)}
-                    </h2>
+                    {/* Billing details */}
 
-                    {/* Encode the current total and currency in the payment QR. */}
+                    <section className="cart-bill">
+
+                        <h3>Bill Details</h3>
+
+                        <p>
+                            Product Total: ₹{productTotal.toFixed(2)}
+                        </p>
+
+                        <p>
+                            Shipping Charges: ₹{shipping.toFixed(2)}
+                        </p>
+
+                        <p>
+                            Tax: ₹{tax.toFixed(2)}
+                        </p>
+
+                        <h2 className="cart-grand-total">
+                            Grand Total: ₹{finalAmount.toFixed(2)}
+                        </h2>
+
+                    </section>
+
+                    {/* UPI Payment QR */}
+
                     <section className="upi-payment">
-                        <h3>Scan UPI QR to Pay ₹{finalAmount.toFixed(2)}</h3>
+
+                        <h3>
+                            Scan UPI QR to Pay ₹{finalAmount.toFixed(2)}
+                        </h3>
+
                         <div className="upi-qr-code">
+
                             <QRCode
                                 value={`upi://pay?pa=9618117977@ybl&pn=BiggBasketStore&am=${finalAmount.toFixed(2)}&cu=INR`}
                                 size={180}
                             />
+
                         </div>
-                        <p>UPI ID: merchant@upi</p>
+
+                        <p>UPI ID: 9618117977@ybl</p>
+
                     </section>
+
+                    {/* Customer Email */}
+
+                    <div className="customer-email">
+
+                        <label htmlFor="customerEmail">
+                            📧 Enter your Gmail to receive order confirmation
+                        </label>
+
+                        <input
+                            id="customerEmail"
+                            type="email"
+                            value={customerEmail}
+                            onChange={(e) => setCustomerEmail(e.target.value)}
+                            placeholder="you@example.com"
+                        />
+
+                    </div>
+
+                    {/* Checkout */}
+
+                    <button
+                        type="button"
+                        onClick={handleCheckout}
+                        disabled={loading}
+                    >
+                        {loading
+                            ? "Sending Email..."
+                            : "✅ Checkout & Send Email"}
+                    </button>
+
                 </>
+
             )}
+
         </main>
+
     );
 }
 

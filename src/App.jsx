@@ -79,10 +79,6 @@ function App() {
               🍦 Ice Cream
             </NavLink>
 
-            <NavLink to="/register">
-              <FaUserPlus /> Register
-            </NavLink>
-
             <NavLink to="/deserts">
               <FaBirthdayCake /> Desserts
             </NavLink>
@@ -118,6 +114,7 @@ function App() {
           <Route path="/deserts" element={<Deserts />} />
           <Route path="/aboutus" element={<AboutUs />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/signup" element={<Register />} />
           <Route path="/login" element={<Login />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="*" element={<h2>404 - Page Not Found</h2>} />
