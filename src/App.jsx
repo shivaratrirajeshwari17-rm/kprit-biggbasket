@@ -9,7 +9,6 @@ import {
   FaBirthdayCake,
   FaInfoCircle,
   FaShoppingCart,
-  FaUserPlus
 } from "react-icons/fa";
 
 import { ToastContainer } from "react-toastify";

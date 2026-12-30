@@ -1,11 +1,13 @@
-import { configureStore } from "@reduxjs/toolkit";
-import cartReducers from "./CartSlice"
 
-// Make the cart reducer available to every component through React Redux.
+import { configureStore } from "@reduxjs/toolkit";
+import cartReducers from "./CartSlice.js";
+import couponReducer from "./couponSlice.js";
+
 const store = configureStore({
-    reducer: {
-        cart: cartReducers
-    }
+  reducer: {
+    cart: cartReducers,
+    cuponDetails: couponReducer,
+  },
 });
 
 export default store;
